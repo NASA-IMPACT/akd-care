@@ -1,0 +1,13 @@
+{
+  "name": "akd-care",
+  "version": "2.0.0",
+  "description": "CARE (Collaborative Agent Reasoning Engineering): stage-gated helper-agent interviews that take an agent idea from scope to a structured prompt and benchmark requirements.",
+  "author": {
+    "name": "NASA-IMPACT",
+    "url": "https://github.com/NASA-IMPACT"
+  },
+  "homepage": "https://github.com/NASA-IMPACT/AKD-CARE",
+  "repository": "https://github.com/NASA-IMPACT/AKD-CARE",
+  "license": "Apache-2.0",
+  "keywords": ["agent design", "CARE", "AKD", "prompt engineering", "guardrails", "benchmarking", "SME"]
+}

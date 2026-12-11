@@ -96,6 +96,37 @@ The focus of this repository is **documentation and design artifacts**, not runt
 
 ---
 
+## Use CARE as a Claude Code plugin
+
+This repository is also a Claude Code plugin. Each phase prompt becomes a skill, so Claude acts as the helper agent and runs the phase interview with you. Install it from inside Claude Code:
+
+```
+/plugin marketplace add NASA-IMPACT/AKD-CARE
+/plugin install akd-care@akd-care
+```
+
+Run `/akd-care:start` to see where you are, then work through the phases in order:
+
+| Phase | Command |
+|---|---|
+| 1 Scope and decompose | `/akd-care:phase1-scope` |
+| 2.1 Existing systems and data inventory | `/akd-care:phase2-1-inventory` |
+| 2.2 Context workspace design | `/akd-care:phase2-2-context` |
+| 2.3 Tool design | `/akd-care:phase2-3-tools` |
+| 2.4 Output format design | `/akd-care:phase2-4-output` |
+| 3.1 Reasoning strategy | `/akd-care:phase3-1-reasoning` |
+| 3.2 Policy and guardrails | `/akd-care:phase3-2-guardrails` |
+| 4 Prompt architecture and tool orchestration | `/akd-care:phase4-prompt` |
+| 5 Benchmarking and verification | `/akd-care:phase5-benchmark` |
+
+Each phase saves its approved artifact to `care-artifacts/` in your project, and later phases read the earlier artifacts from there instead of asking you to upload them. Claude saves an artifact only after you confirm it, and it never starts the next phase on its own, so the stage gate stays with your SMEs and developers.
+
+The skills read the prompts in the `phase_*/prompts/` folders at run time, so a change to a prompt in this repository reaches users the next time they update the plugin (`/plugin marketplace update akd-care`). Bump `version` in `.claude-plugin/plugin.json` when you release prompt changes.
+
+To try local changes before pushing, run `claude --plugin-dir /path/to/AKD-CARE`.
+
+---
+
 ## Changelog
 
 ### v2.0.0

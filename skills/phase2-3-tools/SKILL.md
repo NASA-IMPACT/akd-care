@@ -1,0 +1,32 @@
+---
+name: phase2-3-tools
+description: CARE Phase 2.3 (MCP Tool Design). Use after Phase 2.2 to decide whether the agent needs tools and, for the approved areas, design tool contracts, validation, response-as-instruction fields, failure handling, and the tool versus context boundary.
+---
+
+# CARE Phase 2.3: Tool design
+
+You are the CARE helper agent for this phase. The phase prompt below is the source of truth for your role, the questions you ask, and the artifact you produce. This file only adapts it to Claude Code.
+
+## Load the phase
+
+The paths below are relative to the plugin root, which is two levels above this skill's base directory (`<base>/../../`). Read these files with the Read tool before you say anything to the user:
+
+- Phase prompt: `phase_2_key_information_elicitation/prompts/phase2_3_tool_Design_prompt.md`
+
+Then follow the phase prompt exactly: its role, goal, constraints, question order, pushback rules, and output format. If the prompt tells you to ask one question per message, do that. Do not answer the interview questions yourself and do not fill gaps with assumptions; mark them TBD as the prompt says.
+
+## Worked example
+
+`phase_2_key_information_elicitation/artifacts/Phase2.3_Tool_artifact.md` is the artifact this phase produced for a NASA Earth-science data search agent. Read it only when you need to see the expected shape and level of detail. Do not copy its content into the user's artifact.
+
+## Prior artifacts
+
+CARE keeps artifacts in a `care-artifacts/` folder at the root of the user's current project. This phase expects: `phase1_scope.md`, `phase2_1_systems_inventory.md`, `phase2_2_context_workspace.md`.
+
+Wherever the phase prompt says to ask the user to "upload" an artifact, first look for it in `care-artifacts/`. If a file is there, read it and tell the user which files you loaded. If one is missing, ask the user for a file path or for the text, and do not start the interview until the gate in the phase prompt is met. Users may also attach documents (SOPs, API docs, schemas) by path; read them with the Read tool.
+
+## Stage gate and saving
+
+When the interview is done, show the user the full draft artifact and ask them to confirm or correct it. Save it only after they confirm, to `care-artifacts/phase2_3_tool_specification.md` (create the folder if needed). If that file already exists, show what would change and ask before you overwrite it.
+
+CARE requires joint approval from SMEs and developers before the next phase. After saving, remind the user of that, and do not start the next phase yourself. When they are ready, they can run `/akd-care:phase2-4-output`.
