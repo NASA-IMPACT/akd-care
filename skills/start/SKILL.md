@@ -1,6 +1,6 @@
 ---
 name: start
-description: Entry point for the CARE (Collaborative Agent Reasoning Engineering) methodology. Use when the user wants to design an LLM agent with CARE, asks what CARE is, or asks which CARE phase to do next. Explains the five phases and stage gates, checks which phase artifacts already exist in care-artifacts/, and points to the next phase command.
+description: "Entry point for the CARE (Collaborative Agent Reasoning Engineering) methodology. Use when the user wants to design an LLM agent with CARE, asks what CARE is, or asks which CARE phase to do next. Explains the five phases and stage gates, checks which phase artifacts already exist in care-artifacts/, and points to the next phase command."
 ---
 
 # CARE: start here
