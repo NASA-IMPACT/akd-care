@@ -21,7 +21,8 @@ The method's overview is in `README.md` at the plugin root, two levels above thi
 | 3.1 Reasoning strategy | `/akd-care:phase3-1-reasoning` | `phase3_1_reasoning_strategy.md` |
 | 3.2 Policy and guardrails | `/akd-care:phase3-2-guardrails` | `phase3_2_guardrails.md` |
 | 4 Prompt architecture and tool orchestration | `/akd-care:phase4-prompt` | `phase4_agent_prompt.md` |
-| 5 Benchmarking and verification | `/akd-care:phase5-benchmark` | `phase5_benchmark_requirements.md` |
+| 5.1 Verification (does the agent follow its design?) | `/akd-care:phase5-1-verification` | `phase5_1_verification.md` |
+| 5.2 Validation (are its answers scientifically correct and usable?) | `/akd-care:phase5-2-validation` | `phase5_2_validation.md` |
 
 ## What to do
 

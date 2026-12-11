@@ -32,4 +32,4 @@ The prompt catalog listed above is the "Prompts Catalog" input. Read it yourself
 
 When the interview is done, show the user the full draft artifact and ask them to confirm or correct it. Save it only after they confirm, to `care-artifacts/phase4_agent_prompt.md` (create the folder if needed). If that file already exists, show what would change and ask before you overwrite it.
 
-CARE requires joint approval from SMEs and developers before the next phase. After saving, remind the user of that, and do not start the next phase yourself. When they are ready, they can run `/akd-care:phase5-benchmark`.
+CARE requires joint approval from SMEs and developers before the next phase. After saving, remind the user of that, and do not start the next phase yourself. When they are ready, they can run `/akd-care:phase5-1-verification`.

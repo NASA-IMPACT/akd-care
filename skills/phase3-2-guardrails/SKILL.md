@@ -13,6 +13,7 @@ The paths below are relative to the plugin root, which is two levels above this 
 
 - Phase prompt: `phase_3_reasoning_policy_and_guardrails/prompts/phase3_2_policy_and_guardrails_prompt.md`
 - Reference: `phase_3_reasoning_policy_and_guardrails/prompts/guardrails_risk_taxonomy_reference.md`
+- Reference: `phase_3_reasoning_policy_and_guardrails/prompts/risk_taxonomy.yaml`
 
 Then follow the phase prompt exactly: its role, goal, constraints, question order, pushback rules, and output format. If the prompt tells you to ask one question per message, do that. Do not answer the interview questions yourself and do not fill gaps with assumptions; mark them TBD as the prompt says.
 
@@ -26,7 +27,7 @@ CARE keeps artifacts in a `care-artifacts/` folder at the root of the user's cur
 
 Wherever the phase prompt says to ask the user to "upload" an artifact, first look for it in `care-artifacts/`. If a file is there, read it and tell the user which files you loaded. If one is missing, ask the user for a file path or for the text, and do not start the interview until the gate in the phase prompt is met. Users may also attach documents (SOPs, API docs, schemas) by path; read them with the Read tool.
 
-The taxonomy reference lists risk IDs only. Offer SMEs only those IDs, and do not invent new ones. If the user's team has its own `risk_taxonomy.yaml`, ask for its path and read it for the descriptions.
+`risk_taxonomy.yaml` is the full taxonomy: risk groups, and for each risk its ID, name, description, concern, and group. When you ask SMEs which risks RiskAgent should monitor, present the risks grouped by risk group, with each one's description and concern, so SMEs can choose without opening the file. Offer only IDs that appear in the YAML and do not invent new ones. In the final artifact, fill the RiskAgent section's risk descriptions and concerns from the YAML.
 
 ## Stage gate and saving
 

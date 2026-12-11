@@ -5,9 +5,9 @@ This artifact provides a reference to the RiskAgent taxonomy used for automated 
 
 The full taxonomy is defined in:
 
-`<repo_path>/risk_taxonomy.yaml`
+`phase_3_reasoning_policy_and_guardrails/prompts/risk_taxonomy.yaml`
 
-The taxonomy is intentionally not included in this artifact to avoid exceeding LLM context limits.
+This artifact lists only the risk IDs so it stays short. Read the YAML file for each risk's name, description, concern, and the risk group it belongs to.
 
 ## Taxonomy Structure
 Each risk entry contains:
