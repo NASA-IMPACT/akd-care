@@ -1,0 +1,13 @@
+{
+  "name": "akd-care",
+  "owner": {
+    "name": "NASA-IMPACT"
+  },
+  "plugins": [
+    {
+      "name": "akd-care",
+      "source": "./",
+      "description": "CARE agent-design methodology as Claude Code skills, one per phase."
+    }
+  ]
+}

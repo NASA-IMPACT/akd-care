@@ -52,8 +52,13 @@ Codify how the agent should think. This phase translates expert reasoning patter
 ### Phase 4 — Prompt Architecture
 Translate approved design artifacts into structured prompts and tool-routing logic using established design patterns. This is where specifications become an engineered agent.
 
-### Phase 5 — Benchmarking & Verification
-Define realistic query sets and scoring rubrics. Establish baselines and track regressions over time. Evaluation is grounded in user-centric success criteria on complex, representative tasks — not curated demos.
+### Phase 5 — Verification & Validation
+Test the agent in two ways before release. Subdivided into:
+
+- `5_1_verification` — does the agent behave the way its design says it should? Measures and test cases are derived from the CARE artifacts, and each one cites the file it comes from: tool selection, ordering, avoidance and efficiency, coverage of questions and outputs, guardrail adherence, and refusal of out-of-scope requests.
+- `5_2_validation` — are the agent's answers scientifically correct and usable? Cases are built from grounding documents the SMEs trust, such as peer-reviewed or DOI-backed papers, and reference answers come only from those documents.
+
+SMEs review every generated case before it runs. Failed cases are traced back to the CARE file that caused them, and approved cases become a regression set that runs after each change to the design, prompt, model, or tools.
 
 ---
 
@@ -93,6 +98,38 @@ AKD-CARE/
 ```
 
 The focus of this repository is **documentation and design artifacts**, not runtime code.
+
+---
+
+## Use CARE as a Claude Code plugin
+
+This repository is also a Claude Code plugin. Each phase prompt becomes a skill, so Claude acts as the helper agent and runs the phase interview with you. Install it from inside Claude Code:
+
+```
+/plugin marketplace add NASA-IMPACT/AKD-CARE
+/plugin install akd-care@akd-care
+```
+
+Run `/akd-care:start` to see where you are, then work through the phases in order:
+
+| Phase | Command |
+|---|---|
+| 1 Scope and decompose | `/akd-care:phase1-scope` |
+| 2.1 Existing systems and data inventory | `/akd-care:phase2-1-inventory` |
+| 2.2 Context workspace design | `/akd-care:phase2-2-context` |
+| 2.3 Tool design | `/akd-care:phase2-3-tools` |
+| 2.4 Output format design | `/akd-care:phase2-4-output` |
+| 3.1 Reasoning strategy | `/akd-care:phase3-1-reasoning` |
+| 3.2 Policy and guardrails | `/akd-care:phase3-2-guardrails` |
+| 4 Prompt architecture and tool orchestration | `/akd-care:phase4-prompt` |
+| 5.1 Verification | `/akd-care:phase5-1-verification` |
+| 5.2 Validation | `/akd-care:phase5-2-validation` |
+
+Each phase saves its approved artifact to `care-artifacts/` in your project, and later phases read the earlier artifacts from there instead of asking you to upload them. Claude saves an artifact only after you confirm it, and it never starts the next phase on its own, so the stage gate stays with your SMEs and developers.
+
+The skills read the prompts in the `phase_*/prompts/` folders at run time, so a change to a prompt in this repository reaches users the next time they update the plugin (`/plugin marketplace update akd-care`). Bump `version` in `.claude-plugin/plugin.json` when you release prompt changes.
+
+To try local changes before pushing, run `claude --plugin-dir /path/to/AKD-CARE`.
 
 ---
 
